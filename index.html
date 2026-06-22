@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>90V Cafe</title>
+    <link rel="stylesheet" href="src/css/style.css">
+    <link rel="stylesheet" href="src/css/page.css">
+</head>
+
+<body>
+    <div id="toastNotification" class="toast-notification"></div>
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-left">
+                <div class="cart-icon-wrapper" onclick="navigateTo('cart')">
+                    <img src="./src/icon/cart.svg" alt="Cart" class="cart-icon">
+                    <span class="cart-badge" id="cartBadge">0</span>
+                </div>
+            </div>
+            <div class="nav-right">
+                <img src="./src/icon/logo2.svg" alt="90V Cafe" class="logo" onclick="navigateTo('home')" id="logo">
+            </div>
+        </div>
+    </nav>
+    <div class="section-divider">
+        <span id="sectionTitle">Categories</span>
+    </div>
+
+    <main class="main-content" id="mainContent"></main>
+
+    <footer class="footer">
+        <p>© Copyright 2026 90V Cafe </p>
+    </footer>
+
+    <script src="src/js/data.js"></script>
+    <script src="src/js/app.js"></script>
+
+</body>
+
+</html>

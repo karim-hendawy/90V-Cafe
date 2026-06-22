@@ -1,0 +1,279 @@
+/* استيراد خطوط عصرية وجريئة */
+@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Instrument+Serif:ital@0;1&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Caveat:wght@400..700&family=Ephesis&family=Rum+Raisin&display=swap');
+
+:root {
+    /* لوحة ألوان حديثة - متباينة وجريئة */
+    --bg-main: #faf8f5;
+    --bg-gradient: linear-gradient(180deg, #faf8f5 0%, #f0ece6 100%);
+    --bg-panel: rgba(255, 255, 255, 0.92);
+    --bg-panel-strong: #e8e2da;
+    --bg-border: rgba(0, 0, 0, 0.06);
+    --text-primary: #1c1814;
+    --text-secondary: #5a5048;
+    --text-muted: #9e948c;
+    --accent: #257400a2;
+    --accent-dark: #184a00a2;
+    --accent-light: #36ab00a2;
+    --accent-blue: #4a6a8a;
+    --accent-gold: #d4a84a;
+    --shadow-tiny: 0 2px 12px rgba(0, 0, 0, 0.04);
+    --shadow-soft: 0 8px 32px rgba(0, 0, 0, 0.06);
+    --shadow-heavy: 0 24px 64px rgba(0, 0, 0, 0.1);
+    --radius-main: 12px;
+    --radius-sm: 8px;
+    --radius-round: 100px;
+    --transition: all 0.25s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+/* إعادة تعيين */
+*, *::before, *::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    min-height: 100vh;
+    background: var(--bg-gradient);
+    color: var(--text-primary);
+    display: flex;
+    flex-direction: column;
+    overflow-x: hidden;
+    font-family: 'Space Grotesk', -apple-system, sans-serif;
+    font-weight: 300;
+    line-height: 1.6;
+}
+
+/* عناوين بخط مميز */
+h1, h2, h3, h4, 
+.logo-text, 
+.section-divider span, 
+.card-title {
+    font-family: 'Instrument Serif', Georgia, serif;
+    font-weight: 400;
+    letter-spacing: 0.01em;
+}
+
+/* شريط التنقل - مينيمال وجريء */
+.navbar {
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    width: 100%;
+    padding: 4px 40px;
+    background: rgba(250, 248, 245, 0.88);
+    backdrop-filter: blur(12px);
+    border-bottom: 2px solid var(--text-primary);
+}
+
+.nav-container {
+    max-width: 1280px;
+    margin: 0 auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 24px;
+}
+
+/* شعار بسيط وجريء */
+.logo {
+    display: flex;
+    align-items: baseline;
+    gap: 8px;
+    cursor: pointer;
+    text-decoration: none;
+    color: var(--text-primary);
+}
+
+.logo-text {
+    font-family: 'Instrument Serif', serif;
+    font-size: 32px;
+    font-weight: 400;
+    letter-spacing: -0.02em;
+    color: var(--text-primary);
+}
+
+.logo-text .logo-accent {
+    color: var(--accent);
+    font-style: italic;
+}
+
+.logo-sub {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 10px;
+    font-weight: 500;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    margin-left: 4px;
+}
+
+.logo:active {
+    transform: scale(0.95);
+}
+
+/* أيقونة السلة - مينيمال */
+.cart-icon-wrapper {
+    position: relative;
+    width: 44px;
+    height: 44px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: var(--radius-sm);
+    transition: var(--transition);
+}
+
+.cart-icon-wrapper:hover {
+    transform: scale(1.05);
+}
+
+.cart-icon {
+    width: 90px;
+    height: 90px;
+}
+
+.cart-badge {
+    position: absolute;
+    top: -6px;
+    right: -6px;
+    min-width: 20px;
+    height: 20px;
+    padding: 0 5px;
+    border-radius: var(--radius-round);
+    display: grid;
+    place-items: center;
+    background: var(--accent);
+    color: #fff;
+    font-size: 10px;
+    font-weight: 700;
+    font-family: 'Space Grotesk', sans-serif;
+    border: 2px solid var(--bg-main);
+}
+
+/* المحتوى الرئيسي */
+.main-content {
+    background-image: url("../img/background.svg");
+    background-repeat: no-repeat;
+    background-position: right bottom;
+    background-size: 610px auto;
+    background-attachment: local;
+    flex: 1;
+    width: 100%;
+    max-width: 100%;
+    padding: 0 40px 56px;
+    display: flex;
+    flex-direction: column;
+    
+}
+
+@media (max-width: 768px) {
+    .main-content {
+        background-size: 360px auto;
+        background-position: right bottom;
+    }
+}
+
+/* فواصل الأقسام - جريئة وبسيطة */
+.section-divider {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 16px;
+    width: min(400px, 100%);
+    margin: 8px auto 0;
+}
+
+.section-divider::before,
+.section-divider::after {
+    content: '';
+    flex: 1;
+    height: 2px;
+    background: var(--text-primary);
+    opacity: 0.15;
+}
+
+.section-divider span {
+    font-family: 'Instrument Serif', serif;
+    color: var(--text-primary);
+    font-size: clamp(28px, 3vw, 36px);
+    font-weight: 400;
+    font-style: italic;
+    letter-spacing: -0.02em;
+    padding: 0 12px;
+}
+
+.section-divider .divider-symbol {
+    color: var(--accent);
+    font-style: normal;
+    font-size: 20px;
+}
+
+/* الإشعارات */
+.toast-notification {
+    position: fixed;
+    bottom: 32px;
+    left: 50%;
+    transform: translateX(-50%) translateY(20px);
+    min-width: 280px;
+    max-width: 92vw;
+    padding: 16px 24px;
+    background: var(--text-primary);
+    color: #fff;
+    border-radius: var(--radius-sm);
+    border: none;
+    box-shadow: var(--shadow-heavy);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.3s ease, transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+    font-weight: 400;
+    font-family: 'Space Grotesk', sans-serif;
+}
+
+.toast-notification.show {
+    opacity: 1;
+    transform: translateX(-50%) translateY(0);
+    pointer-events: auto;
+}
+
+/* التذييل - مينيمال */
+.footer {
+    width: 100%;
+    padding: 28px 40px 24px;
+    margin: 0 auto;
+    text-align: center;
+    border-top: 2px solid var(--text-primary);
+    background: var(--bg-main);
+}
+
+.footer-content {
+    max-width: 800px;
+    margin: 0 auto;
+}
+
+.footer p {
+    color: var(--text-secondary);
+    font-size: 12px;
+    font-weight: 400;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+}
+
+.footer .footer-accent {
+    color: var(--accent);
+    font-weight: 600;
+}
+
+.footer .footer-divider {
+    display: inline-block;
+    width: 24px;
+    height: 1px;
+    background: var(--text-muted);
+    margin: 0 10px;
+    vertical-align: middle;
+}
